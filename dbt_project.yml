@@ -1,0 +1,27 @@
+name: 'hw8_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'hw8_dbt'   # 🔥 THIS LINE IS REQUIRED
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  hw8_dbt:
+    +materialized: view
+
+    transform:
+      +materialized: ephemeral
+
+    analytics:
+      +materialized: table
+      +schema: SCHEMA_ANALYTICS
